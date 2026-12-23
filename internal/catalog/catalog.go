@@ -27,7 +27,7 @@ type App struct {
 	ID       string   `json:"id"`
 	Name     string   `json:"name"`
 	Category Category `json:"category"`
-	//имена исполняемых файлов в нижнем регистре
+	// имена исполняемых файлов в нижнем регистре
 	Exes []string `json:"exes"`
 }
 

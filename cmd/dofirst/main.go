@@ -117,6 +117,7 @@ func runApp(quiet, afterUpdate bool, dataDir string) error {
 
 	if _, err := win.WebViewVersion(); err != nil {
 		logger.Error("webview2 runtime", "err", err)
+		//nolint:staticcheck // Полное сообщение для диалогового окна Windows.
 		return errors.New("Не найден Microsoft Edge WebView2 Runtime.\n\n" +
 			"Он входит в Windows 11 и обычно уже установлен в Windows 10. " +
 			"Установите его с сайта Microsoft и запустите DoFirstTo снова.")
@@ -126,6 +127,7 @@ func runApp(quiet, afterUpdate bool, dataDir string) error {
 	if err != nil {
 		logger.Error("open storage", "err", err)
 		if errors.Is(err, storage.ErrKeyUnavailable) {
+			//nolint:staticcheck // Полное сообщение для диалогового окна Windows.
 			return fmt.Errorf("Данные DoFirstTo зашифрованы для другой учётной записи Windows или другого компьютера "+
 				"и здесь не открываются.\n\nЧтобы начать заново, удалите папку:\n%s", paths.Data)
 		}

@@ -32,6 +32,7 @@ func main() {
 
 func run(args []string) error {
 	if len(args) == 0 {
+		//nolint:staticcheck // Многоточие обозначает несколько аргументов BINARY.
 		return errors.New("usage: sign keygen -out FILE | sign sign [-key FILE] BINARY...")
 	}
 	switch args[0] {
